@@ -1,7 +1,7 @@
 <form action="{{ $purchase->exists ? route('compras.update', $purchase) : route('compras.store') }}" method="POST" class="business-card space-y-6" data-total-form>
     @csrf
     @if ($purchase->exists) @method('PUT') @endif
-    <div class="grid gap-x-6 gap-y-6 md:grid-cols-2">
+    <div class="grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2">
         <x-business-field name="product_name" label="Nombre del producto" :value="$purchase->product_name" placeholder="Ejemplo: harina" maxlength="150" required />
         <x-business-field name="purchase_date" label="Fecha de compra" type="date" :value="$purchase->purchase_date?->format('Y-m-d') ?? now()->toDateString()" required />
         <x-business-field name="quantity" label="Cantidad comprada" type="number" :value="$purchase->quantity" placeholder="Ejemplo: 10" min="1" max="1000000" step="1" inputmode="numeric" required data-quantity />

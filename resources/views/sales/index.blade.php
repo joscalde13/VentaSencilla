@@ -6,7 +6,7 @@
             <h2 id="nueva-venta" class="mb-4 text-2xl font-bold">Nueva venta</h2>
             <form method="POST" action="{{ route('ventas.store') }}" class="business-card space-y-6" data-total-form>
                 @csrf
-                <div class="grid gap-x-6 gap-y-6 md:grid-cols-2">
+                <div class="grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2">
                     <x-business-field name="customer_name" label="Nombre del cliente" placeholder="Ejemplo: María López" maxlength="150" required />
                     <x-business-field name="delivery_date" label="Fecha de entrega" type="date" :value="now()->toDateString()" required />
                     <x-business-field name="quantity" label="Cantidad de productos" type="number" placeholder="Ejemplo: 10" min="1" max="1000000" step="1" inputmode="numeric" required data-quantity />

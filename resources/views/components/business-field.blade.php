@@ -1,5 +1,5 @@
 @props(['name', 'label', 'type' => 'text', 'value' => '', 'hint' => null])
-<div>
+<div class="min-w-0">
     <label for="{{ $name }}" class="business-label">{{ $label }}</label>
     <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" value="{{ old($name, $value) }}"
         {{ $attributes->merge(['class' => 'business-input']) }} @error($name) aria-invalid="true" aria-describedby="{{ $name }}-error" @enderror>
